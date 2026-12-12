@@ -1,4 +1,3 @@
-# LostAndFound
 # 🎓 Campus Lost & Found System (Track P: Python + Django + MySQL)
 
 A secure, mobile-friendly Campus Lost & Found web application with private identifying details for ownership verification, automated matching, and supervised security handover.

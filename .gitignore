@@ -1,0 +1,55 @@
+# # Secrets & Environment Variables (never commit to GitHub)
+# .env
+# secrets/
+
+# # Python & Django cache
+# __pycache__/
+# *.py[cod]
+# *$py.class
+
+# # Virtual environments
+# venv/
+# .venv/
+
+# # macOS
+# .DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+venv/
+.venv/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+secrets/
+*.pem
+*.key
+*firebase-adminsdk*.json
+
+# Local database
+db.sqlite3
+*.sqlite3
+*.sqlite3-journal
+
+# User uploaded files and private proofs
+media/
+
+# Collected static files
+staticfiles/
+
+# Logs
+*.log
+
+# Private project notes & presentation docs
+admin.md
+presentation.md
+
+# IDE and OS
+.vscode/
+.idea/
+.DS_Store

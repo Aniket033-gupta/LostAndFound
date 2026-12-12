@@ -1,0 +1,39 @@
+databases:
+  - name: lostandfound-db
+    plan: free
+    databaseName: lostandfound_db
+    user: lostandfound_user
+
+services:
+  - type: web
+    name: lostandfound-web
+    runtime: python
+    plan: free
+    buildCommand: bash build.sh
+    startCommand: gunicorn lostandfound_project.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --threads 4 --timeout 60
+    healthCheckPath: /health/
+    envVars:
+      - key: DEBUG
+        value: "False"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: lostandfound-db
+          property: connectionString
+      - key: SERVE_MEDIA
+        value: "True"
+      - key: FIREBASE_API_KEY
+        sync: false
+      - key: FIREBASE_AUTH_DOMAIN
+        sync: false
+      - key: FIREBASE_PROJECT_ID
+        sync: false
+      - key: FIREBASE_APP_ID
+        sync: false
+      - key: EMAIL_HOST_USER
+        sync: false
+      - key: EMAIL_HOST_PASSWORD
+        sync: false
+      - key: ADMIN_APPROVAL_EMAIL
+        sync: false
